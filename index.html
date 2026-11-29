@@ -496,14 +496,17 @@
                             ↩ Front
                         </button>
                         <span class="mx-auto font-bubbly text-sm sm:text-base font-bold px-3 py-0.5 rounded-full bg-white shadow-xs" style="color: var(--primary-dark);">
-                            To: <span id="inside-recipient-name">Fatima</span> 💖
+                            To: <span id="inside-recipient-name">My Bebii</span> 💖
                         </span>
+                         <button onclick="openGamesModal()" class="btn-kawaii flex items-center gap-1 px-3.5 py-2 rounded-full bg-white hover:bg-pink-50 font-bubbly text-xs sm:text-sm font-semibold shadow-sm border" style="border-color: var(--card-border); color: var(--primary-dark);">
+                            <span>🎮</span>
+                        </button>
                     </div>
 
                     <!-- Custom Birthday Message Box -->
                     <div class="w-full my-2 bg-white/85 rounded-2xl p-4 border-2 shadow-inner max-h-36 overflow-y-auto cute-scroll" style="border-color: var(--card-border);">
                         <p id="inside-message-text" class="text-sm sm:text-base font-semibold leading-relaxed whitespace-pre-line" style="color: var(--text-main);">
-                            Wishing you the happiest, sweetest birthday filled with endless giggles, yummy cake, and magical moments! May all your dreams come true today and always! 🎂✨
+                            Wishing you the happiest, sweetest birthday filled with endless giggles, yummy cake, and magical moments! May all your dreams come true today and always! Happy Birthday! 🎂✨
                         </p>
                     </div>
                     <!-- 18-Second Happy Birthday Song Progress Bar -->
@@ -587,6 +590,7 @@
                             <span>🖼️</span>
                             <span> More Cards </span> 
                         </button>
+                        
                     </div>
                 </div>
 
@@ -605,7 +609,7 @@
             <!-- Close Button -->
             <button onclick="closeCardGallery()" class="absolute top-4 right-4 bg-pink-100 hover:bg-pink-200 text-pink-700 w-8 h-8 rounded-full font-bold flex items-center justify-center transition-colors">✕</button>
             
-            <h3 class="font-bubbly text-xl font-bold text-pink-600 mb-4">Your Handmade Cards ✨</h3>
+            <h3 class="font-bubbly text-xl font-bold text-pink-600 mb-4">I Love You, Bebiii ✨</h3>
             
             <!-- Image Viewer Container with Touch Swipe Support -->
             <div id="gallery-swipe-container" class="w-full flex items-center justify-center bg-gray-50 rounded-2xl p-2 min-h-[320px] max-h-[400px] border border-gray-100 relative overflow-hidden cursor-grab active:cursor-grabbing">
@@ -615,13 +619,64 @@
             <!-- Navigation Controls & Counter inside Modal -->
             <div class="flex items-center justify-between w-full mt-4 px-2">
                 <button onclick="prevGalleryImg()" class="nav-btn px-4 py-2 text-sm font-bold flex items-center gap-1 cursor-pointer">← Prev</button>
-                <span id="gallery-counter" class="font-bubbly font-bold text-gray-500 text-sm">1 / 12</span>
+                <span id="gallery-counter" class="font-bubbly font-bold text-gray-500 text-sm">1 / 14</span>
                 <button onclick="nextGalleryImg()" class="nav-btn px-4 py-2 text-sm font-bold flex items-center gap-1 cursor-pointer">Next →</button>
             </div>
             <p class="text-[11px] text-gray-400 mt-2 font-semibold">💡 Tip: You can swipe left/right or use arrow keys!</p>
         </div>
     </div>
     
+    <!-- Games Menu & Mini-Game Modal -->
+    <div id="games-modal" class="hidden fixed inset-0 bg-black/60 z-50 flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 flex flex-col items-center relative shadow-2xl border-4 border-pink-200" onclick="event.stopPropagation()">
+            <!-- Close Button -->
+            <button onclick="closeGamesModal()" class="absolute top-4 right-4 bg-pink-100 hover:bg-pink-200 text-pink-700 w-8 h-8 rounded-full font-bold flex items-center justify-center transition-colors">✕</button>
+            
+            <h3 class="font-bubbly text-2xl font-bold text-pink-600 mb-2">Birthday Arcade ✨</h3>
+            <p class="text-xs text-gray-500 font-semibold mb-5 text-center">Choose a fun mini-game to play!</p>
+            
+            <!-- Game Selection Grid -->
+            <div id="games-menu-view" class="w-full grid grid-cols-1 gap-2.5 max-h-[380px] overflow-y-auto cute-scroll pr-1">
+                <button onclick="startTicTacToeGame()" class="btn-kawaii flex items-center gap-3 p-3.5 rounded-2xl bg-pink-50 border-2 border-pink-200 hover:bg-pink-100 text-left cursor-pointer">
+                    <span class="text-3xl">❌</span>
+                    <div>
+                        <h4 class="font-bubbly font-bold text-pink-800 text-sm">Tic-Tac-Toe</h4>
+                        <p class="text-xs text-gray-600">Play a cute match of Tic-Tac-Toe (Hearts vs Stars)!</p>
+                    </div>
+                </button>
+
+                <button onclick="showMemoryDifficultySelect()" class="btn-kawaii flex items-center gap-3 p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-200 hover:bg-purple-100 text-left cursor-pointer">
+                    <span class="text-3xl">🃏</span>
+                    <div>
+                        <h4 class="font-bubbly font-bold text-purple-800 text-sm">Memory Match</h4>
+                        <p class="text-xs text-gray-600">Flip cards to match emoji pairs across 3 levels!</p>
+                    </div>
+                </button>
+
+                <button onclick="startWordSearchGame()" class="btn-kawaii flex items-center gap-3 p-3.5 rounded-2xl bg-emerald-50 border-2 border-emerald-200 hover:bg-emerald-100 text-left cursor-pointer">
+                    <span class="text-3xl">🔍</span>
+                    <div>
+                        <h4 class="font-bubbly font-bold text-emerald-800 text-sm">Birthday Word Search</h4>
+                        <p class="text-xs text-gray-600">Find hidden birthday words in the letter grid!</p>
+                    </div>
+                </button>
+
+                <button onclick="startWishStarGame()" class="btn-kawaii flex items-center gap-3 p-3.5 rounded-2xl bg-sky-50 border-2 border-sky-200 hover:bg-sky-100 text-left cursor-pointer">
+                    <span class="text-3xl">🌟</span>
+                    <div>
+                        <h4 class="font-bubbly font-bold text-sky-800 text-sm">Secret Wish Stars</h4>
+                        <p class="text-xs text-gray-600">Click twinkling stars to reveal birthday fortunes!</p>
+                    </div>
+                </button>
+            </div>
+
+            <!-- Active Game Play Area (Hidden by default) -->
+            <div id="game-play-area" class="hidden w-full flex flex-col items-center"></div>
+
+            <button id="back-to-games-btn" onclick="showGamesMenu()" class="hidden mt-4 text-xs font-bold text-pink-600 hover:underline cursor-pointer">← Back to Games Menu</button>
+        </div>
+    </div>
+        
     <!-- Customization Slide-Over Drawer / Modal -->
     <div id="customizer-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/30 backdrop-blur-xs transition-opacity">
         <div class="bg-white w-full max-w-md rounded-3xl p-6 shadow-2xl border-4 transform transition-all" style="border-color: var(--card-border);">
@@ -803,6 +858,38 @@
                     gain.connect(this.ctx.destination);
 
                     noise.start(now);
+                } catch (e) {}
+            }
+
+            // ADDED: Victory Fanfare for Winning Mini-Games
+            playCelebration() {
+                if (!this.enabled) return;
+                try {
+                    this.init();
+                    if (!this.ctx) return;
+                    const melody = [
+                        { f: 523.25, t: 0, d: 0.14 },
+                        { f: 523.25, t: 0.15, d: 0.14 },
+                        { f: 587.33, t: 0.30, d: 0.25 },
+                        { f: 523.25, t: 0.58, d: 0.25 },
+                        { f: 698.46, t: 0.86, d: 0.25 },
+                        { f: 659.25, t: 1.15, d: 0.45 }
+                    ];
+                    melody.forEach(note => {
+                        const now = this.ctx.currentTime + note.t;
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(note.f, now);
+
+                        gain.gain.setValueAtTime(0.22, now);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + note.d);
+
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        osc.start(now);
+                        osc.stop(now + note.d + 0.02);
+                    });
                 } catch (e) {}
             }
         }
@@ -1256,6 +1343,7 @@
         window.galleryIndex = 0;
         window.myCardImages = [
             '12.jpeg', '10.jpeg', '11.jpeg',
+            '13.jpg' , '14.jpg' ,
             '3.jpg', '5.jpg', '4.jpg', 
             '8.jpg', '7.jpg', '9.jpg',
             '1.jpg', '2.jpg', '6.jpg'
@@ -1344,7 +1432,550 @@
                 if (e.key === 'Escape') closeCardGallery();
             }
         });
+        
+        // ==========================================
+        // BIRTHDAY MINI-GAMES SYSTEM
+        // ==========================================
+        function openGamesModal() {
+            sound.playChime();
+            showGamesMenu();
+            const modal = document.getElementById('games-modal');
+            if (modal) {
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+        }
 
+        function closeGamesModal() {
+            sound.playPop();
+            const modal = document.getElementById('games-modal');
+            if (modal) {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+            // Clear any active game intervals
+            if (window.currentGameInterval) clearInterval(window.currentGameInterval);
+        }
+
+        function showGamesMenu() {
+            document.getElementById('games-menu-view').classList.remove('hidden');
+            document.getElementById('game-play-area').classList.add('hidden');
+            document.getElementById('back-to-games-btn').classList.add('hidden');
+            if (window.currentGameInterval) clearInterval(window.currentGameInterval);
+        }
+
+        // --- Mini-Game 1: Kawaii Tic-Tac-Toe (vs Computer AI) ---
+        function startTicTacToeGame() {
+            sound.playChime();
+            document.getElementById('games-menu-view').classList.add('hidden');
+            const playArea = document.getElementById('game-play-area');
+            playArea.classList.remove('hidden');
+            document.getElementById('back-to-games-btn').classList.remove('hidden');
+
+            window.tttBoard = ['', '', '', '', '', '', '', '', ''];
+            window.tttCurrentPlayer = '💖'; // Player is 💖, Computer is ⭐
+            window.tttGameOver = false;
+
+            renderTicTacToeBoard();
+        }
+
+        function renderTicTacToeBoard() {
+            const playArea = document.getElementById('game-play-area');
+            const board = window.tttBoard;
+
+            playArea.innerHTML = `
+                <div class="flex justify-between w-full px-2 mb-2 font-bubbly font-bold text-xs text-pink-700">
+                    <span id="ttt-turn-indicator">Your Turn (💖)</span>
+                    <button onclick="startTicTacToeGame()" class="underline hover:text-pink-900">Reset Game</button>
+                </div>
+                <div class="grid grid-cols-3 gap-2 w-48 h-48 py-2 mx-auto">
+                    ${board.map((cell, i) => `
+                        <button onclick="makeTicTacToeMove(${i})" class="btn-kawaii bg-pink-50 border-2 border-pink-200 rounded-2xl text-3xl flex items-center justify-center font-bold h-14 w-14 cursor-pointer hover:bg-pink-100">
+                            ${cell}
+                        </button>
+                    `).join('')}
+                </div>
+                <div id="ttt-message" class="font-bubbly text-xs font-bold text-pink-600 mt-2 h-5"></div>
+            `;
+        }
+
+        function makeTicTacToeMove(index) {
+            if (window.tttGameOver || window.tttBoard[index] !== '' || window.tttCurrentPlayer !== '💖') return;
+
+            // Player Move (💖)
+            sound.playPop();
+            window.tttBoard[index] = '💖';
+            renderTicTacToeBoard();
+
+            if (checkTicTacToeWin(window.tttBoard, '💖')) {
+                window.tttGameOver = true;
+                sound.playCelebration();
+                confetti.burst(window.innerWidth / 2, window.innerHeight / 2, 40);
+                document.getElementById('ttt-message').textContent = `🎉 You Won!`;
+                return;
+            }
+
+            if (window.tttBoard.every(cell => cell !== '')) {
+                window.tttGameOver = true;
+                document.getElementById('ttt-message').textContent = `🤝 It's a Tie!`;
+                return;
+            }
+
+            // Switch to Computer Turn (⭐)
+            window.tttCurrentPlayer = '⭐';
+            const indicator = document.getElementById('ttt-turn-indicator');
+            if (indicator) indicator.textContent = `Computer's Turn (⭐)...`;
+
+            // Delay AI move slightly for realism
+            setTimeout(() => {
+                if (window.tttGameOver) return;
+                makeComputerMove();
+            }, 500);
+        }
+
+        function makeComputerMove() {
+            let emptyCells = window.tttBoard.map((val, idx) => val === '' ? idx : null).filter(val => val !== null);
+            if (emptyCells.length === 0 || window.tttGameOver) return;
+
+            // AI Logic: Try to win, or block player, or pick random available spot
+            let move = findBestTicTacToeMove(window.tttBoard, '⭐') ?? 
+                       findBestTicTacToeMove(window.tttBoard, '💖') ?? 
+                       emptyCells[Math.floor(Math.random() * emptyCells.length)];
+
+            window.tttBoard[move] = '⭐';
+            sound.playPop();
+            renderTicTacToeBoard();
+
+            if (checkTicTacToeWin(window.tttBoard, '⭐')) {
+                window.tttGameOver = true;
+                document.getElementById('ttt-message').textContent = `🤖 Computer Wins!`;
+                document.getElementById('ttt-turn-indicator').textContent = `Game Over`;
+                return;
+            }
+
+            if (window.tttBoard.every(cell => cell !== '')) {
+                window.tttGameOver = true;
+                document.getElementById('ttt-message').textContent = `🤝 It's a Tie!`;
+                document.getElementById('ttt-turn-indicator').textContent = `Game Over`;
+                return;
+            }
+
+            window.tttCurrentPlayer = '💖';
+            const indicator = document.getElementById('ttt-turn-indicator');
+            if (indicator) indicator.textContent = `Your Turn (💖)`;
+        }
+
+        function findBestTicTacToeMove(board, player) {
+            const wins = [
+                [0,1,2], [3,4,5], [6,7,8], // Rows
+                [0,3,6], [1,4,7], [2,5,8], // Columns
+                [0,4,8], [2,4,6]          // Diagonals
+            ];
+            for (let combo of wins) {
+                let [a, b, c] = combo;
+                let line = [board[a], board[b], board[c]];
+                if (line.filter(cell => cell === player).length === 2 && line.includes('')) {
+                    return combo[line.indexOf('')];
+                }
+            }
+            return null;
+        }
+
+        function checkTicTacToeWin(board, player) {
+            const wins = [
+                [0,1,2], [3,4,5], [6,7,8],
+                [0,3,6], [1,4,7], [2,5,8],
+                [0,4,8], [2,4,6]
+            ];
+            return wins.some(combo => combo.every(i => board[i] === player));
+        }
+
+        // --- Mini-Game 2: Secret Wish Stars ---
+        function startWishStarGame() {
+            sound.playChime();
+            document.getElementById('games-menu-view').classList.add('hidden');
+            const playArea = document.getElementById('game-play-area');
+            playArea.classList.remove('hidden');
+            document.getElementById('back-to-games-btn').classList.remove('hidden');
+
+            const fortunes = [
+                "✨ Infinite giggles and sweet treats are coming your way!",
+                "💖 You are going to ace everything you set your mind to!",
+                "🌟 A wonderful surprise is waiting around the corner for you!",
+                "🎂 May your year be filled with unforgettable adventures and love!"
+            ];
+
+            playArea.innerHTML = `
+                <p class="text-xs font-bold text-amber-700 mb-3 text-center">Click a twinkling star to open your birthday fortune!</p>
+                <div class="grid grid-cols-2 gap-4 w-full py-4">
+                    <button onclick="revealFortune(this, 0)" class="btn-kawaii p-6 bg-amber-50 border-2 border-amber-200 rounded-2xl flex flex-col items-center cursor-pointer">
+                        <span class="text-4xl animate-bounce">⭐</span>
+                        <span class="font-bubbly text-xs font-bold text-amber-800 mt-2">Star #1</span>
+                    </button>
+                    <button onclick="revealFortune(this, 1)" class="btn-kawaii p-6 bg-amber-50 border-2 border-amber-200 rounded-2xl flex flex-col items-center cursor-pointer">
+                        <span class="text-4xl animate-bounce" style="animation-delay: 0.2s">🌟</span>
+                        <span class="font-bubbly text-xs font-bold text-amber-800 mt-2">Star #2</span>
+                    </button>
+                    <button onclick="revealFortune(this, 2)" class="btn-kawaii p-6 bg-amber-50 border-2 border-amber-200 rounded-2xl flex flex-col items-center cursor-pointer">
+                        <span class="text-4xl animate-bounce" style="animation-delay: 0.4s">✨</span>
+                        <span class="font-bubbly text-xs font-bold text-amber-800 mt-2">Star #3</span>
+                    </button>
+                    <button onclick="revealFortune(this, 3)" class="btn-kawaii p-6 bg-amber-50 border-2 border-amber-200 rounded-2xl flex flex-col items-center cursor-pointer">
+                        <span class="text-4xl animate-bounce" style="animation-delay: 0.6s">💫</span>
+                        <span class="font-bubbly text-xs font-bold text-amber-800 mt-2">Star #4</span>
+                    </button>
+                </div>
+                <div id="fortune-box" class="hidden mt-2 p-3 bg-amber-100 rounded-xl text-xs font-bold text-amber-900 text-center animate-fade-in"></div>
+            `;
+            
+            window.fortunesList = fortunes;
+        }
+        
+        
+        function revealFortune(btn, index) {
+            sound.playChime();
+            confetti.burst(window.innerWidth / 2, window.innerHeight / 2, 25);
+            const box = document.getElementById('fortune-box');
+            box.textContent = window.fortunesList[index];
+            box.classList.remove('hidden');
+            btn.style.opacity = '0.6';
+        }
+
+        // --- Mini-Game 3: Kawaii Memory Match ---
+        // --- Mini-Game 2: Kawaii Memory Match (6, 12, and 24 Pairs) ---
+        function showMemoryDifficultySelect() {
+            sound.playChime();
+            document.getElementById('games-menu-view').classList.add('hidden');
+            const playArea = document.getElementById('game-play-area');
+            playArea.classList.remove('hidden');
+            document.getElementById('back-to-games-btn').classList.remove('hidden');
+
+            playArea.innerHTML = `
+                <h4 class="font-bubbly text-lg font-bold text-purple-700 mb-3 text-center">Select Difficulty ✨</h4>
+                <div class="grid grid-cols-1 gap-2.5 w-full">
+                    <button onclick="startMemoryMatchGame('easy')" class="btn-kawaii p-3 rounded-2xl bg-purple-50 border-2 border-purple-200 font-bubbly font-bold text-purple-800 text-sm cursor-pointer hover:bg-purple-100">
+                        🌱 Easy (12 Cards / 6 Pairs)
+                    </button>
+                    <button onclick="startMemoryMatchGame('medium')" class="btn-kawaii p-3 rounded-2xl bg-purple-50 border-2 border-purple-200 font-bubbly font-bold text-purple-800 text-sm cursor-pointer hover:bg-purple-100">
+                        ⭐ Medium (24 Cards / 12 Pairs)
+                    </button>
+                    <button onclick="startMemoryMatchGame('difficult')" class="btn-kawaii p-3 rounded-2xl bg-purple-50 border-2 border-purple-200 font-bubbly font-bold text-purple-800 text-sm cursor-pointer hover:bg-purple-100">
+                        🔥 Difficult (48 Cards / 24 Pairs)
+                    </button>
+                </div>
+            `;
+        }
+
+        function startMemoryMatchGame(level) {
+            sound.playChime();
+            const playArea = document.getElementById('game-play-area');
+            playArea.classList.remove('hidden');
+            document.getElementById('back-to-games-btn').classList.remove('hidden');
+
+            // 24 distinct kawaii & party emojis to support up to 24 pairs
+            const allEmojis = [
+                '🎂', '🎈', '💖', '⭐', '🐱', '🌸', '🎁', '🧁',
+                '🍩', '🍓', '🎀', '🦄', '🍭', '🌈', '🧸', '👑',
+                '🦋', '🍒', '🍦', '🍪', '✨', '💫', '🐶', '🌷'
+            ];
+
+            let pairCount = 6; // Easy
+            if (level === 'medium') pairCount = 12;
+            if (level === 'difficult') pairCount = 24;
+
+            const selectedEmojis = allEmojis.slice(0, pairCount);
+            let deck = [...selectedEmojis, ...selectedEmojis]
+                .sort(() => Math.random() - 0.5)
+                .map((emoji, index) => ({ id: index, emoji, flipped: false, matched: false }));
+
+            window.memoryCards = deck;
+            window.memoryLevel = level;
+            window.totalPairs = pairCount;
+            window.firstCardSelection = null;
+            window.lockMemoryBoard = false;
+            window.matchedPairsCount = 0;
+
+            renderMemoryBoard();
+        }
+
+        function renderMemoryBoard() {
+            const playArea = document.getElementById('game-play-area');
+            const deck = window.memoryCards;
+            const total = window.totalPairs;
+
+            // Scale columns, card height, and emoji size based on card count
+            let gridClasses = 'grid-cols-4 gap-2';
+            let cardClasses = 'h-14 text-2xl rounded-2xl';
+
+            if (total === 12) {
+                // 24 cards -> 6 columns x 4 rows
+                gridClasses = 'grid-cols-6 gap-1.5';
+                cardClasses = 'h-12 text-xl rounded-xl';
+            } else if (total === 24) {
+                // 48 cards -> 8 columns x 6 rows
+                gridClasses = 'grid-cols-8 gap-1';
+                cardClasses = 'h-10 text-base rounded-lg';
+            }
+
+            playArea.innerHTML = `
+                <div class="flex justify-between w-full px-1 mb-2 font-bubbly font-bold text-xs text-purple-700">
+                    <span class="capitalize">🎮 Level: ${window.memoryLevel}</span>
+                    <span>✨ Matched: <span id="match-count">${window.matchedPairsCount}</span> / ${total}</span>
+                </div>
+                <div class="grid ${gridClasses} w-full py-1">
+                    ${deck.map((card, i) => `
+                        <button onclick="flipMemoryCard(${i})" class="btn-kawaii ${cardClasses} flex items-center justify-center border-2 transition-all cursor-pointer ${card.flipped || card.matched ? 'bg-white border-purple-300' : 'bg-purple-100 border-purple-200 hover:bg-purple-200'}">
+                            ${card.flipped || card.matched ? card.emoji : '❓'}
+                        </button>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function flipMemoryCard(index) {
+            if (window.lockMemoryBoard) return;
+            const card = window.memoryCards[index];
+            if (card.flipped || card.matched) return;
+
+            sound.playPop();
+            card.flipped = true;
+            renderMemoryBoard();
+
+            if (!window.firstCardSelection) {
+                window.firstCardSelection = card;
+            } else {
+                const secondCard = card;
+                window.lockMemoryBoard = true;
+
+                if (window.firstCardSelection.emoji === secondCard.emoji) {
+                    window.firstCardSelection.matched = true;
+                    secondCard.matched = true;
+                    window.matchedPairsCount++;
+                    sound.playChime();
+
+                    window.firstCardSelection = null;
+                    window.lockMemoryBoard = false;
+                    renderMemoryBoard();
+
+                    if (window.matchedPairsCount === window.totalPairs) {
+                        setTimeout(() => {
+                            sound.playCelebration();
+                            confetti.burst(window.innerWidth / 2, window.innerHeight / 2, 45);
+                            document.getElementById('game-play-area').innerHTML = `
+                                <div class="text-center py-6">
+                                    <h4 class="font-bubbly text-2xl font-bold text-purple-600">🎉 You Won!</h4>
+                                    <p class="text-xs font-semibold text-gray-600 mt-1">Completed <span class="capitalize">${window.memoryLevel}</span> (${window.totalPairs} pairs) like a pro!</p>
+                                    <button onclick="showMemoryDifficultySelect()" class="btn-kawaii mt-4 px-4 py-2 bg-purple-600 text-white text-xs font-bold rounded-full shadow-md cursor-pointer">Play Again 🔄</button>
+                                </div>
+                            `;
+                        }, 400);
+                    }
+                } else {
+                    setTimeout(() => {
+                        window.firstCardSelection.flipped = false;
+                        secondCard.flipped = false;
+                        window.firstCardSelection = null;
+                        window.lockMemoryBoard = false;
+                        renderMemoryBoard();
+                    }, 700);
+                }
+            }
+        }
+
+        // --- Mini-Game 5: 10x10 Birthday Word Search (8 Random Words) ---
+        const WORD_SEARCH_BANK = [
+            "BIRTHDAY", "CUPCAKE", "BALLOONS", "CONFETTI", "CANDLES", 
+            "FROSTING", "PRESENTS", "SPRINKLES", "PARTY", "WISHES", 
+            "SPARKLE", "TREATS", "RIBBON", "SMILES", "CAKE"
+        ];
+
+        function startWordSearchGame() {
+            sound.playChime();
+            document.getElementById('games-menu-view').classList.add('hidden');
+            const playArea = document.getElementById('game-play-area');
+            playArea.classList.remove('hidden');
+            document.getElementById('back-to-games-btn').classList.remove('hidden');
+
+            const SIZE = 10;
+            // Pick 8 random unique words from the pool every time
+            const wordsToFind = [...WORD_SEARCH_BANK]
+                .sort(() => Math.random() - 0.5)
+                .slice(0, 8);
+
+            let grid = Array.from({ length: SIZE }, () => Array(SIZE).fill(''));
+            let placedWords = [];
+
+            // Place words into 10x10 grid (Horizontal, Vertical, or Diagonal)
+            const directions = [
+                { r: 0, c: 1 },   // Horizontal right
+                { r: 1, c: 0 },   // Vertical down
+                { r: 1, c: 1 }    // Diagonal down-right
+            ];
+
+            wordsToFind.forEach(word => {
+                let placed = false;
+                let attempts = 0;
+                while (!placed && attempts < 100) {
+                    attempts++;
+                    const dir = directions[Math.floor(Math.random() * directions.length)];
+                    const r = Math.floor(Math.random() * (SIZE - dir.r * word.length));
+                    const c = Math.floor(Math.random() * (SIZE - dir.c * word.length));
+
+                    if (r < 0 || c < 0) continue;
+
+                    let fit = true;
+                    for (let i = 0; i < word.length; i++) {
+                        const currR = r + dir.r * i;
+                        const currC = c + dir.c * i;
+                        if (grid[currR][currC] !== '' && grid[currR][currC] !== word[i]) {
+                            fit = false;
+                            break;
+                        }
+                    }
+
+                    if (fit) {
+                        let coords = [];
+                        for (let i = 0; i < word.length; i++) {
+                            const currR = r + dir.r * i;
+                            const currC = c + dir.c * i;
+                            grid[currR][currC] = word[i];
+                            coords.push({ r: currR, c: currC });
+                        }
+                        placedWords.push({ word, coords, found: false });
+                        placed = true;
+                    }
+                }
+            });
+
+            // Fill empty spaces with random uppercase letters
+            const alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+            for (let r = 0; r < SIZE; r++) {
+                for (let c = 0; c < SIZE; c++) {
+                    if (grid[r][c] === '') {
+                        grid[r][c] = alphabet[Math.floor(Math.random() * alphabet.length)];
+                    }
+                }
+            }
+
+            window.wsData = { size: SIZE, grid, placedWords, selectedCells: [] };
+            renderWordSearchBoard();
+        }
+
+        function renderWordSearchBoard() {
+            const playArea = document.getElementById('game-play-area');
+            const { size, grid, placedWords, selectedCells } = window.wsData;
+
+            let gridHTML = '';
+            for (let r = 0; r < size; r++) {
+                for (let c = 0; c < size; c++) {
+                    const letter = grid[r][c];
+                    const isSelected = selectedCells.some(cell => cell.r === r && cell.c === c);
+                    
+                    let isFound = false;
+                    placedWords.forEach(pw => {
+                        if (pw.found && pw.coords.some(coord => coord.r === r && coord.c === c)) {
+                            isFound = true;
+                        }
+                    });
+
+                    let bgClass = 'bg-white border-emerald-200 text-gray-800 hover:bg-emerald-50';
+                    if (isFound) bgClass = 'bg-emerald-200 border-emerald-400 text-emerald-900 font-bold';
+                    else if (isSelected) bgClass = 'bg-emerald-400 border-emerald-500 text-white font-bold';
+
+                    // Comfortable button sizing (w-8 h-8) for easy tapping
+                    gridHTML += `
+                        <button onclick="handleWordSearchClick(${r}, ${c})" class="w-8 h-8 text-xs font-bold rounded-lg border-2 flex items-center justify-center transition-all cursor-pointer ${bgClass}">
+                            ${letter}
+                        </button>
+                    `;
+                }
+            }
+
+            const foundCount = placedWords.filter(w => w.found).length;
+
+            playArea.innerHTML = `
+                <div class="flex justify-between items-center w-full mb-2 font-bubbly font-bold text-xs text-emerald-800 px-1">
+                    <span>🔍 Found: <span id="ws-count">${foundCount}</span> / ${placedWords.length}</span>
+                    <button onclick="startWordSearchGame()" class="px-2.5 py-1 bg-emerald-100 text-emerald-800 rounded-full hover:bg-emerald-200 cursor-pointer">New Puzzle 🔄</button>
+                </div>
+
+                <!-- 10x10 Letter Grid (No scrolling needed) -->
+                <div class="grid grid-cols-10 gap-1 w-max mx-auto p-2 bg-emerald-50/50 rounded-2xl border-2 border-emerald-200">
+                    ${gridHTML}
+                </div>
+
+                <!-- Word Bank List -->
+                <div class="w-full mt-3 p-2.5 bg-emerald-50/80 rounded-xl border border-emerald-200 flex flex-wrap gap-1.5 justify-center">
+                    ${placedWords.map(pw => `
+                        <span class="px-2.5 py-1 rounded-full text-xs font-bubbly font-bold ${pw.found ? 'bg-emerald-200 text-emerald-800 line-through' : 'bg-white text-emerald-700 border border-emerald-200'}">
+                            ${pw.word}
+                        </span>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function handleWordSearchClick(r, c) {
+            sound.playPop();
+            const { selectedCells, placedWords } = window.wsData;
+
+            if (selectedCells.length === 2) {
+                window.wsData.selectedCells = [{ r, c }];
+                renderWordSearchBoard();
+                return;
+            }
+
+            selectedCells.push({ r, c });
+
+            if (selectedCells.length === 2) {
+                const start = selectedCells[0];
+                const end = selectedCells[1];
+
+                let matchedWord = null;
+                for (let pw of placedWords) {
+                    if (pw.found) continue;
+                    const first = pw.coords[0];
+                    const last = pw.coords[pw.coords.length - 1];
+                    const revFirst = pw.coords[pw.coords.length - 1];
+                    const revLast = pw.coords[0];
+
+                    if ((start.r === first.r && start.c === first.c && end.r === last.r && end.c === last.c) ||
+                        (start.r === revFirst.r && start.c === revFirst.c && end.r === revLast.r && end.c === revLast.c)) {
+                        matchedWord = pw;
+                        break;
+                    }
+                }
+
+                if (matchedWord) {
+                    matchedWord.found = true;
+                    sound.playChime();
+                    confetti.burst(window.innerWidth / 2, window.innerHeight / 2, 25);
+                    window.wsData.selectedCells = [];
+
+                    if (placedWords.every(w => w.found)) {
+                        sound.playCelebration();
+                        setTimeout(() => {
+                            document.getElementById('game-play-area').innerHTML = `
+                                <div class="text-center py-6">
+                                    <h4 class="font-bubbly text-2xl font-bold text-emerald-600">🎉 Word Search Master!</h4>
+                                    <p class="text-xs font-semibold text-gray-600 mt-1">You found all the hidden birthday words!</p>
+                                    <button onclick="startWordSearchGame()" class="btn-kawaii mt-4 px-4 py-2 bg-emerald-600 text-white text-xs font-bold rounded-full shadow-md cursor-pointer">Play Again 🔄</button>
+                                </div>
+                            `;
+                        }, 500);
+                        return;
+                    }
+                } else {
+                    setTimeout(() => {
+                        window.wsData.selectedCells = [];
+                        renderWordSearchBoard();
+                    }, 400);
+                }
+            }
+
+            renderWordSearchBoard();
+        }
+        
         if (previewToggleBtn) {
             previewToggleBtn.addEventListener('click', () => {
                 isGiftMode = true;
